@@ -95,13 +95,14 @@ class _RegisterPageState extends State<RegisterPage> {
         child: LayoutBuilder(
           builder: (context, constraints) {
             bool isMobile = constraints.maxWidth < 700;
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            return Center(
+              child: SingleChildScrollView(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      const SizedBox(height: 20),
                       // Header
                       const Text(
                         'Kennyejis',
@@ -565,18 +566,32 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
         ),
         const SizedBox(height: 40),
-        Row(
-          children: [
-            Expanded(child: _buildSecondaryButton('RESET', _resetAll)),
-            const SizedBox(width: 16),
-            Expanded(
-              child: _buildActionButton('COMPLETE GLOBAL SETUP', () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('🎉 Registration Complete! Welcome to Kennyejis.')),
-                );
-              }),
-            ),
-          ],
+        Center(
+          child: Column(
+            children: [
+              SizedBox(
+                width: 280,
+                child: _buildActionButton('COMPLETE', () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('🎉 Registration Complete! Welcome to Kennyejis.')),
+                  );
+                }),
+              ),
+              const SizedBox(height: 16),
+              GestureDetector(
+                onTap: _resetAll,
+                child: const Text(
+                  'RESET AND START OVER',
+                  style: TextStyle(
+                    color: Color(0xFFE53935),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -670,3 +685,4 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 }
+

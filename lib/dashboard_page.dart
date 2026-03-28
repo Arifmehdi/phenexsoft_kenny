@@ -8,6 +8,7 @@ import 'login_page.dart';
 import 'session_manager.dart';
 import 'employee_list_page.dart';
 import 'finance_table_page.dart';
+import 'accounts_payable_page.dart';
 
 class DashboardPage extends StatefulWidget {
   final Map<String, dynamic> userData;
@@ -142,7 +143,7 @@ class _DashboardPageState extends State<DashboardPage> {
          onLinkSelected: _onMenuSelected,
        );
     } else if (_selectedLink == 'accounts/payable') {
-      return const FinanceTablePage(title: 'Payable');
+      return const AccountsPayablePage();
     } else if (_selectedLink == 'accounts/receivable') {
       return const FinanceTablePage(title: 'Receivable');
     }
